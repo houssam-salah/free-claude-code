@@ -30,6 +30,7 @@ Free Claude Code routes Anthropic Messages API traffic from Claude Code to NVIDI
 - Streaming, tool use, reasoning/thinking block handling, and local request optimizations.
 - Optional Discord or Telegram bot wrapper for remote coding sessions.
 - Optional voice-note transcription through local Whisper or NVIDIA NIM.
+- Android app that runs the proxy on your phone (see [android/README.md](android/README.md)).
 
 ## Quick Start
 

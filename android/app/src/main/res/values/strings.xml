@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Free Claude Code</string>
+    <string name="status_stopped">Proxy is stopped.</string>
+    <string name="status_starting">Starting proxy… (first start downloads the tokenizer, needs internet)</string>
+    <string name="status_running">Running at %1$s</string>
+    <string name="status_stopping">Stopping proxy…</string>
+    <string name="status_failed">Failed: %1$s</string>
+    <string name="action_start">Start proxy</string>
+    <string name="action_stop">Stop proxy</string>
+    <string name="action_copy">Copy command</string>
+    <string name="action_save">Save configuration</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="section_client">Connect Claude Code (e.g. in Termux)</string>
+    <string name="section_config">Configuration (.env)</string>
+    <string name="section_log">Server log</string>
+    <string name="config_hint">Set a provider API key and MODEL, then save. Changes apply on the next start.</string>
+    <string name="config_saved">Configuration saved</string>
+    <string name="config_saved_restart">Saved. Restart the proxy to apply.</string>
+    <string name="config_reset_confirm">Replace your configuration with the defaults? Your API keys will be removed.</string>
+    <string name="copied">Command copied</string>
+    <string name="log_empty">No log yet.</string>
+    <string name="notification_channel">Proxy server</string>
+    <string name="notification_running">Serving at %1$s</string>
+    <string name="error_exited">Server stopped unexpectedly. See the log below.</string>
+    <string name="error_startup">Server could not start (is the port already in use?). See the log below.</string>
+</resources>
