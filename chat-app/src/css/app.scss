@@ -1,0 +1,214 @@
+// Safe areas: Android 15+ draws edge-to-edge. Capacitor exposes insets as CSS vars
+// for WebViews that do not report env(safe-area-inset-*).
+$inset-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+$inset-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-header {
+  padding-top: $inset-top;
+  background: var(--q-dark-page, #fff);
+  color: inherit;
+}
+
+.body--light .app-header {
+  background: #faf9f5;
+  color: #1f1e1d;
+}
+
+.body--dark .app-header {
+  background: #1f1e1d;
+  color: #f5f4ef;
+}
+
+.model-picker {
+  max-width: 100%;
+  opacity: 0.75;
+  font-size: 12px;
+  padding: 0 4px;
+
+  .q-btn__content {
+    flex-wrap: nowrap;
+  }
+
+  .block {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 62vw;
+  }
+}
+
+.q-drawer {
+  padding-top: $inset-top;
+}
+
+.chat-page {
+  overflow: hidden;
+}
+
+.messages {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 12px 4px;
+}
+
+.composer {
+  padding-bottom: calc(8px + #{$inset-bottom});
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.body--light .composer {
+  background: #faf9f5;
+}
+
+.body--dark .composer {
+  background: #1f1e1d;
+}
+
+.empty-state {
+  min-height: 70%;
+  justify-content: center;
+  text-align: center;
+}
+
+.setup-card,
+.suggestions {
+  width: 100%;
+  max-width: 520px;
+}
+
+.suggestion .q-btn__content {
+  text-align: left;
+}
+
+.message-row {
+  display: flex;
+  margin-bottom: 12px;
+
+  &.from-user {
+    justify-content: flex-end;
+  }
+}
+
+.bubble {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.bubble-user {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 18px 18px 4px 18px;
+  background: $primary;
+  color: #fff;
+}
+
+.user-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubble-actions {
+  margin-top: 2px;
+  opacity: 0.7;
+}
+
+.error-banner {
+  background: rgba(193, 0, 21, 0.08);
+}
+
+.markdown {
+  font-size: 15px;
+  line-height: 1.55;
+  word-break: break-word;
+
+  p {
+    margin: 0 0 0.6em;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4em;
+    margin: 0 0 0.6em;
+  }
+
+  a {
+    color: $primary;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin-bottom: 0.6em;
+  }
+
+  th,
+  td {
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    padding: 4px 8px;
+  }
+
+  :not(pre) > code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(128, 128, 128, 0.18);
+    font-size: 0.9em;
+  }
+
+  blockquote {
+    margin: 0 0 0.6em;
+    padding-left: 10px;
+    border-left: 3px solid rgba(128, 128, 128, 0.4);
+    opacity: 0.85;
+  }
+}
+
+.code-block {
+  margin: 0 0 0.8em;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1e1e1e;
+  color: #d4d4d4;
+
+  code {
+    display: block;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.45;
+    background: transparent;
+  }
+}
+
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px 4px 12px;
+  font-size: 12px;
+  background: #2d2d2d;
+  color: #aaa;
+}
+
+.code-copy {
+  border: 0;
+  border-radius: 6px;
+  padding: 3px 10px;
+  background: transparent;
+  color: #ddd;
+  font-size: 12px;
+}
+
+.settings-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-bottom: calc(24px + #{$inset-bottom});
+}

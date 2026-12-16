@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cloud providers use HTTPS. Plain HTTP is allowed because local model servers
+  (Free Claude Code proxy on 127.0.0.1, LM Studio / Ollama on the LAN) do not use TLS;
+  the settings screen warns when an http:// URL points at another device.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
