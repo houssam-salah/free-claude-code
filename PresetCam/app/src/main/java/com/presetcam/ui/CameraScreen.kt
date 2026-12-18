@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Cameraswitch
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.FilterChip
@@ -68,7 +69,7 @@ import com.presetcam.ui.components.ZoomPills
 import java.util.Locale
 
 @Composable
-fun CameraScreen(viewModel: CameraViewModel, audioGranted: Boolean) {
+fun CameraScreen(viewModel: CameraViewModel, audioGranted: Boolean, onOpenLab: () -> Unit) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val live3A by viewModel.live3A.collectAsStateWithLifecycle()
     val recording by viewModel.recording.collectAsStateWithLifecycle()
@@ -106,6 +107,7 @@ fun CameraScreen(viewModel: CameraViewModel, audioGranted: Boolean) {
                 showOverlay = showOverlay,
                 onToggleOverlay = { showOverlay = !showOverlay },
                 onOpenEditor = viewModel::openEditor,
+                onOpenLab = onOpenLab,
                 presetName = state.working.name + if (state.isModified) " •" else "",
                 editEnabled = !isRecording,
             )
@@ -232,6 +234,7 @@ private fun TopBar(
     showOverlay: Boolean,
     onToggleOverlay: () -> Unit,
     onOpenEditor: () -> Unit,
+    onOpenLab: () -> Unit,
     presetName: String,
     editEnabled: Boolean,
 ) {
@@ -252,6 +255,9 @@ private fun TopBar(
             fontSize = 15.sp,
             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
         )
+        IconButton(onClick = onOpenLab, enabled = editEnabled) {
+            Icon(Icons.Outlined.Science, contentDescription = "Open Camera Lab", tint = Color.White)
+        }
         IconButton(onClick = onOpenEditor, enabled = editEnabled) {
             Icon(Icons.Outlined.Tune, contentDescription = "Edit preset", tint = Color.White)
         }

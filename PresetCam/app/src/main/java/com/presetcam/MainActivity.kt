@@ -15,13 +15,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import com.presetcam.ui.CameraScreen
 import com.presetcam.ui.CameraViewModel
 import com.presetcam.ui.PermissionScreen
+import com.presetcam.ui.lab.CameraLabScreen
+import com.presetcam.ui.lab.CameraLabViewModel
 import com.presetcam.ui.theme.PresetCamTheme
+
+private enum class Screen { CAMERA, LAB }
 
 class MainActivity : ComponentActivity() {
 
@@ -29,13 +34,25 @@ class MainActivity : ComponentActivity() {
         CameraViewModel.factory((application as PresetCamApp).container)
     }
 
+    private val labViewModel: CameraLabViewModel by viewModels { CameraLabViewModel.factory(applicationContext) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
             PresetCamTheme {
-                PermissionGate { audioGranted -> CameraScreen(viewModel = viewModel, audioGranted = audioGranted) }
+                PermissionGate { audioGranted ->
+                    var screen by rememberSaveable { mutableStateOf(Screen.CAMERA) }
+                    when (screen) {
+                        Screen.CAMERA -> CameraScreen(
+                            viewModel = viewModel,
+                            audioGranted = audioGranted,
+                            onOpenLab = { screen = Screen.LAB },
+                        )
+                        Screen.LAB -> CameraLabScreen(viewModel = labViewModel, onBack = { screen = Screen.CAMERA })
+                    }
+                }
             }
         }
     }

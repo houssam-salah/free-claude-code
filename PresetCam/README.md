@@ -4,14 +4,26 @@ A native pro camera for the Galaxy S25 Ultra (minSdk 29, target/compile SDK 36),
 with Camera2 interop where CameraX has no API. Every control maps to a real camera parameter;
 anything the phone does not expose to third-party apps is detected and labelled, never faked.
 
-## Status: Step 0 (v1 builds and runs)
+## Status: Step 0 (v1 builds) + Step 1 (capability probe)
 
 | Area | State |
 | --- | --- |
 | Build (Gradle 8.14.3 wrapper, AGP 8.11.2, Kotlin 2.2.21) | ✅ compiles, lint clean |
-| Unit tests (planner, formatting, JSON codec, preset merge) | ✅ 36 passing |
+| Unit tests (planner, formatting, JSON codec, preset merge, feature matrix) | ✅ 42 passing |
+| Camera Lab probe + JSON export + FEATURE_MATRIX.md generator | ✅ built, ⏳ needs a run on the phone |
 | Debug + release APK | ✅ built in CI (`presetcam-apks` artifact) |
 | On-device test on the S25 Ultra | ⏳ needs you: install the APK and report back |
+
+### Camera Lab (Step 1)
+
+The flask icon opens Camera Lab. It dumps every logical **and physical** camera: sensors, focal lengths,
+apertures, pixel arrays (including maximum-resolution mode), JPEG/RAW sizes, ISO and exposure ranges,
+zoom range, OIS/EIS/preview stabilization, max fps per video size, constrained high-speed configs,
+10-bit profiles, output formats (JPEG_R, HEIC, HEIC_ULTRAHDR, P010), Android 16 CCT white balance,
+tonemap modes, colour spaces, stream use cases, Camera2 extensions, concurrent camera sets, and CameraX's own
+view (extensions per lens, SDR/HLG qualities, feature-group queries such as HLG10 + 60 fps + preview stabilization).
+It shows the results as an on-screen table, writes `device_profile.json` and `FEATURE_MATRIX.md`, and
+shares both.
 
 ### What v1 does
 
